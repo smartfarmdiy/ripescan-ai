@@ -1,0 +1,124 @@
+rules_version = '2';
+service cloud.firestore {
+  match /databases/{database}/documents {
+    // ===============================================================
+    // Assumed Data Model
+    // ===============================================================
+    //
+    // Collection: users
+    // Document ID: {userId}
+    // Fields:
+    //   - email: string (required)
+    //   - displayName: string (optional)
+    //   - role: string (required, ['admin', 'user'])
+    //   - status: string (required, ['pending', 'approved', 'rejected'])
+    //   - createdAt: timestamp (optional)
+    //
+    // Collection: history
+    // Document ID: auto-generated
+    // Fields:
+    //   - userId: string (required)
+    //   - timestamp: timestamp (required)
+    //   - image: string (required)
+    //   - results: list (required)
+    //   - location: map (optional)
+    //
+    // ===============================================================
+
+    // ===============================================================
+    // Helper Functions
+    // ===============================================================
+    function isAuthenticated() {
+      return request.auth != null;
+    }
+    
+    function isOwner(userId) {
+      return isAuthenticated() && request.auth.uid == userId;
+    }
+    
+    function isAdmin() {
+      return isAuthenticated() && 
+        (
+          (request.auth.token.get('email', '').lower() == "jatuphonplo@gmail.com") ||
+          (exists(/databases/$(database)/documents/users/$(request.auth.uid)) && 
+           get(/databases/$(database)/documents/users/$(request.auth.uid)).data.role == 'admin')
+        );
+    }
+
+    function isValidUser(data) {
+      return data.email is string &&
+             data.role in ['admin', 'user'] &&
+             data.status in ['pending', 'approved', 'rejected'] &&
+             (!('displayName' in data) || (data.displayName is string && data.displayName.size() <= 100)) &&
+             (!('bio' in data) || (data.bio is string && data.bio.size() <= 1000)) &&
+             (!('location' in data) || (data.location is string && data.location.size() <= 200)) &&
+             (!('phone' in data) || (data.phone is string && data.phone.size() <= 30)) &&
+             (!('occupation' in data) || (data.occupation is string && data.occupation.size() <= 100)) &&
+             (!('avatarUrl' in data) || (data.avatarUrl is string && data.avatarUrl.size() <= 1048576)) &&
+             (!('website' in data) || (data.website is string && data.website.size() <= 200)) &&
+             (!('twitter' in data) || (data.twitter is string && data.twitter.size() <= 100)) &&
+             (!('preferences' in data) || (data.preferences is map));
+    }
+
+    function isValidHistory(data) {
+      return data.userId is string &&
+             data.userId == request.auth.uid &&
+             data.timestamp is timestamp &&
+             data.image is string &&
+             data.image.size() <= 1048576 &&
+             data.results is string &&
+             data.results.size() <= 1048576;
+    }
+
+    function isValidCustomTip(data) {
+      return data.userId is string &&
+             data.userId == request.auth.uid &&
+             data.fruitName is string &&
+             data.fruitName.size() > 0 &&
+             data.fruitName.size() <= 100 &&
+             data.ripeness is map &&
+             data.ripeness.get('color', '') is string &&
+             data.ripeness.get('texture', '') is string &&
+             data.ripeness.get('aroma', '') is string &&
+             data.storage is map &&
+             data.storage.get('temperature', '') is string &&
+             data.storage.get('humidity', '') is string &&
+             data.storage.get('shelfLife', '') is string &&
+             data.createdAt is timestamp;
+    }
+
+    match /users/{userId} {
+      allow read: if isAuthenticated() && (isOwner(userId) || isAdmin());
+      
+      allow create: if isAuthenticated() && isValidUser(request.resource.data) && 
+                       (
+                         isOwner(userId) || 
+                         isAdmin()
+                       );
+                       
+      allow update: if isAuthenticated() && isValidUser(request.resource.data) &&
+                       (
+                         isAdmin() || 
+                         (isOwner(userId) && 
+                          request.resource.data.role == resource.data.role && 
+                          request.resource.data.status == resource.data.status)
+                       );
+                         
+      allow delete: if isOwner(userId) || isAdmin();
+    }
+
+    match /history/{historyId} {
+      allow read: if isAuthenticated() && (resource.data.userId == request.auth.uid || isAdmin());
+      allow create: if isAuthenticated() && isValidHistory(request.resource.data);
+      allow update: if false; // History should be immutable
+      allow delete: if isAuthenticated() && (resource.data.userId == request.auth.uid || isAdmin());
+    }
+
+    match /custom_tips/{tipId} {
+      allow read: if isAuthenticated(); // Allow all authenticated users to read custom tips
+      allow create: if isAuthenticated() && isValidCustomTip(request.resource.data);
+      allow update: if isAuthenticated() && (resource.data.userId == request.auth.uid) && isValidCustomTip(request.resource.data);
+      allow delete: if isAuthenticated() && (resource.data.userId == request.auth.uid || isAdmin());
+    }
+  }
+}

@@ -1,0 +1,8 @@
+{
+  "name": "RipeScan AI",
+  "description": "Advanced AI-powered fruit ripeness detection for strawberries, mangoes, oranges, melons, and apples using Gemini Vision.",
+  "requestFramePermissions": [
+    "camera",
+    "geolocation"
+  ]
+}

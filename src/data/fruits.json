@@ -1,0 +1,282 @@
+[
+  {
+    "id": "strawberry",
+    "name": "Strawberry",
+    "category": "Berries",
+    "icon": "🍓",
+    "color": "from-rose-500/20 to-rose-900/20",
+    "borderColor": "border-rose-500/20",
+    "accentColor": "text-rose-500",
+    "ripeness": [
+      { "label": "Color", "value": "Deep red all over, including the top near the leaves." },
+      { "label": "Texture", "value": "Firm but slightly yielding to pressure." },
+      { "label": "Aroma", "value": "Strong, sweet, and fragrant strawberry scent." }
+    ],
+    "storage": [
+      { "icon": "Thermometer", "label": "Temperature", "value": "Store in the refrigerator (32-36°F)." },
+      { "icon": "Droplets", "label": "Humidity", "value": "Keep dry; do not wash until ready to eat." },
+      { "icon": "Clock", "label": "Shelf Life", "value": "Best within 3-7 days." }
+    ],
+    "season": "Late Spring to Early Summer (Peak: June)",
+    "peakMonths": [4, 5, 6],
+    "bestFor": "Fresh eating, desserts, jams, and salads.",
+    "nutrition": {
+      "calories": "32 kcal/100g",
+      "vitamins": ["Vitamin C", "Manganese"],
+      "benefits": "High in antioxidants and supports heart health."
+    },
+    "aiInsights": "Strawberries are highly sensitive to heat and direct sunlight. Post-harvest, they should be cooled immediately to prevent rapid sugar loss and fungal growth. Our AI looks for the \"seed-to-surface\" ratio to determine internal sweetness."
+  },
+  {
+    "id": "mango",
+    "name": "Mango",
+    "category": "Tropical",
+    "icon": "🥭",
+    "color": "from-amber-400/20 to-amber-700/20",
+    "borderColor": "border-amber-500/20",
+    "accentColor": "text-amber-500",
+    "ripeness": [
+      { "label": "Color", "value": "Yellow, orange, or red blush (varies by variety)." },
+      { "label": "Texture", "value": "Soft like a peach when gently squeezed." },
+      { "label": "Aroma", "value": "Sweet, fruity aroma at the stem end." }
+    ],
+    "storage": [
+      { "icon": "Thermometer", "label": "Temperature", "value": "Room temp to ripen; fridge once ripe." },
+      { "icon": "Droplets", "label": "Humidity", "value": "Moderate humidity is ideal." },
+      { "icon": "Clock", "label": "Shelf Life", "value": "5-7 days at room temp." }
+    ],
+    "season": "Year-round (Peak: May to August)",
+    "peakMonths": [4, 5, 6, 7],
+    "bestFor": "Smoothies, salsas, chutneys, and fresh slices.",
+    "nutrition": {
+      "calories": "60 kcal/100g",
+      "vitamins": ["Vitamin A", "Vitamin C"],
+      "benefits": "Excellent source of folate and fiber. Supports immune function."
+    },
+    "aiInsights": "Mangoes are susceptible to chilling injury. Storing them below 50°F (10°C) before they are fully ripe can lead to skin pitting and uneven ripening. AI analysis focuses on the \"shoulder\" fullness near the stem."
+  },
+  {
+    "id": "orange",
+    "name": "Orange",
+    "category": "Citrus",
+    "icon": "🍊",
+    "color": "from-orange-400/20 to-orange-700/20",
+    "borderColor": "border-orange-500/20",
+    "accentColor": "text-orange-500",
+    "ripeness": [
+      { "label": "Color", "value": "Bright orange with no green patches." },
+      { "label": "Texture", "value": "Heavy for its size, firm with thin skin." },
+      { "label": "Aroma", "value": "Fresh, citrusy scent when scratched." }
+    ],
+    "storage": [
+      { "icon": "Thermometer", "label": "Temperature", "value": "Fridge for long term; room temp for 1 week." },
+      { "icon": "Droplets", "label": "Humidity", "value": "Store in a mesh bag for air circulation." },
+      { "icon": "Clock", "label": "Shelf Life", "value": "2-3 weeks in the fridge." }
+    ],
+    "season": "Winter to Early Spring (Peak: Dec to April)",
+    "peakMonths": [11, 0, 1, 2, 3],
+    "bestFor": "Juicing, snacking, and zest for baking.",
+    "nutrition": {
+      "calories": "47 kcal/100g",
+      "vitamins": ["Vitamin C", "Thiamine"],
+      "benefits": "High in dietary fiber and potassium. Supports skin health."
+    },
+    "aiInsights": "Oranges are sensitive to ethylene gas. To maintain their firm texture and prevent off-flavors, store them away from high-ethylene producers. AI detects skin oil gland density which correlates with juice content."
+  },
+  {
+    "id": "apple",
+    "name": "Apple",
+    "category": "Pome",
+    "icon": "🍎",
+    "color": "from-red-500/20 to-red-900/20",
+    "borderColor": "border-red-500/20",
+    "accentColor": "text-red-500",
+    "ripeness": [
+      { "label": "Color", "value": "Vibrant red or green with no brown spots." },
+      { "label": "Texture", "value": "Crisp and very firm to the touch." },
+      { "label": "Aroma", "value": "Mildly sweet and fresh scent." }
+    ],
+    "storage": [
+      { "icon": "Thermometer", "label": "Temperature", "value": "Store in the crisper drawer of the fridge." },
+      { "icon": "Droplets", "label": "Humidity", "value": "High humidity helps maintain crispness." },
+      { "icon": "Clock", "label": "Shelf Life", "value": "4-8 weeks in the fridge." }
+    ],
+    "season": "Late Summer to Late Autumn (Peak: Sept to Nov)",
+    "peakMonths": [8, 9, 10],
+    "bestFor": "Snacking, baking pies, and cider.",
+    "nutrition": {
+      "calories": "52 kcal/100g",
+      "vitamins": ["Vitamin C", "Fiber"],
+      "benefits": "High in polyphenols and pectin. Supports gut health."
+    },
+    "aiInsights": "Apples are major ethylene producers. While this helps them ripen, it can cause other nearby produce to spoil quickly. AI vision checks for \"ground color\" shifts from green to yellow-cream."
+  },
+  {
+    "id": "banana",
+    "name": "Banana",
+    "category": "Tropical",
+    "icon": "🍌",
+    "color": "from-yellow-400/20 to-yellow-700/20",
+    "borderColor": "border-yellow-500/20",
+    "accentColor": "text-yellow-500",
+    "ripeness": [
+      { "label": "Color", "value": "Bright yellow with small brown spots for peak sweetness." },
+      { "label": "Texture", "value": "Firm but not hard; peels easily." },
+      { "label": "Aroma", "value": "Distinctive sweet banana scent." }
+    ],
+    "storage": [
+      { "icon": "Thermometer", "label": "Temperature", "value": "Room temp; fridge only when fully ripe (skin will blacken)." },
+      { "icon": "Droplets", "label": "Humidity", "value": "Keep in a well-ventilated area." },
+      { "icon": "Clock", "label": "Shelf Life", "value": "2-5 days at room temp." }
+    ],
+    "season": "Year-round",
+    "peakMonths": [0, 1, 2, 3, 4, 5, 6, 7, 8, 9, 10, 11],
+    "bestFor": "Snacking, smoothies, baking (banana bread).",
+    "nutrition": {
+      "calories": "89 kcal/100g",
+      "vitamins": ["Vitamin B6", "Potassium"],
+      "benefits": "Good for quick energy and muscle function."
+    },
+    "aiInsights": "Bananas release a lot of ethylene gas. Hanging them on a \"banana tree\" helps prevent bruising. AI tracks the transition from starch to sugar by analyzing the specific yellow hue intensity."
+  },
+  {
+    "id": "avocado",
+    "name": "Avocado",
+    "category": "Tropical",
+    "icon": "🥑",
+    "color": "from-emerald-600/20 to-emerald-900/20",
+    "borderColor": "border-emerald-700/20",
+    "accentColor": "text-emerald-600",
+    "ripeness": [
+      { "label": "Color", "value": "Dark green to nearly black skin." },
+      { "label": "Texture", "value": "Yields to gentle pressure in the palm of your hand." },
+      { "label": "Stem", "value": "Peel back the small stem; it should be green underneath." }
+    ],
+    "storage": [
+      { "icon": "Thermometer", "label": "Temperature", "value": "Room temp to ripen; fridge to slow down." },
+      { "icon": "Droplets", "label": "Humidity", "value": "Store in a paper bag with an apple to speed ripening." },
+      { "icon": "Clock", "label": "Shelf Life", "value": "2-3 days once ripe." }
+    ],
+    "season": "Year-round (Peak: Feb to August)",
+    "peakMonths": [1, 2, 3, 4, 5, 6, 7],
+    "bestFor": "Guacamole, toast, and salads.",
+    "nutrition": {
+      "calories": "160 kcal/100g",
+      "vitamins": ["Vitamin K", "Vitamin E", "Potassium"],
+      "benefits": "High in healthy monounsaturated fats. Supports heart health."
+    },
+    "aiInsights": "To prevent browning after cutting, leave the pit in and use lemon juice. AI analysis uses infrared-style mapping to detect internal bruising not visible to the naked eye."
+  },
+  {
+    "id": "pineapple",
+    "name": "Pineapple",
+    "category": "Tropical",
+    "icon": "🍍",
+    "color": "from-yellow-500/20 to-yellow-800/20",
+    "borderColor": "border-yellow-600/20",
+    "accentColor": "text-yellow-600",
+    "ripeness": [
+      { "label": "Color", "value": "Golden yellow from base to at least halfway up." },
+      { "label": "Texture", "value": "Firm but gives slightly; leaves pull out easily." },
+      { "label": "Aroma", "value": "Sweet, tropical scent at the base." }
+    ],
+    "storage": [
+      { "icon": "Thermometer", "label": "Temperature", "value": "Room temp for 1-2 days; fridge for 3-5 days." },
+      { "icon": "Droplets", "label": "Humidity", "value": "Store upside down to redistribute sugars." },
+      { "icon": "Clock", "label": "Shelf Life", "value": "3-5 days once ripe." }
+    ],
+    "season": "March to July (Peak: April to June)",
+    "peakMonths": [2, 3, 4, 5, 6],
+    "bestFor": "Grilling, fresh slices, and tropical cocktails.",
+    "nutrition": {
+      "calories": "50 kcal/100g",
+      "vitamins": ["Vitamin C", "Manganese"],
+      "benefits": "Contains bromelain which helps digestion and reduces inflammation."
+    },
+    "aiInsights": "Pineapples do not ripen significantly after harvest. AI looks for \"eye\" flatness; flatter eyes usually indicate a more mature and sweeter fruit."
+  },
+  {
+    "id": "watermelon",
+    "name": "Watermelon",
+    "category": "Melons",
+    "icon": "🍉",
+    "color": "from-red-500/20 to-emerald-900/20",
+    "borderColor": "border-emerald-500/20",
+    "accentColor": "text-emerald-500",
+    "ripeness": [
+      { "label": "Field Spot", "value": "A large, creamy yellow spot where it sat on the ground." },
+      { "label": "Sound", "value": "A deep, hollow thud when tapped." },
+      { "label": "Weight", "value": "Heavy for its size, indicating high water content." }
+    ],
+    "storage": [
+      { "icon": "Thermometer", "label": "Temperature", "value": "Room temp for up to 2 weeks; fridge once cut." },
+      { "icon": "Droplets", "label": "Humidity", "value": "Keep whole melons in a cool, dry place." },
+      { "icon": "Clock", "label": "Shelf Life", "value": "3-5 days once cut and refrigerated." }
+    ],
+    "season": "Summer (Peak: July to August)",
+    "peakMonths": [5, 6, 7, 8],
+    "bestFor": "Hydration, summer BBQs, and refreshing drinks.",
+    "nutrition": {
+      "calories": "30 kcal/100g",
+      "vitamins": ["Vitamin A", "Vitamin C"],
+      "benefits": "92% water; high in lycopene and citrulline for muscle recovery."
+    },
+    "aiInsights": "Watermelons stop ripening once picked. The \"hollow sound\" indicates air pockets from maturity. AI looks for \"bee stings\" (dried sap) which indicate high sugar content."
+  },
+  {
+    "id": "lemon",
+    "name": "Lemon",
+    "category": "Citrus",
+    "icon": "🍋",
+    "color": "from-yellow-300/20 to-yellow-600/20",
+    "borderColor": "border-yellow-400/20",
+    "accentColor": "text-yellow-600",
+    "ripeness": [
+      { "label": "Color", "value": "Bright, uniform yellow with no green tint." },
+      { "label": "Texture", "value": "Heavy for its size; thin, smooth skin is best for juicing." },
+      { "label": "Aroma", "value": "Strong, clean citrus scent." }
+    ],
+    "storage": [
+      { "icon": "Thermometer", "label": "Temperature", "value": "Fridge in a sealed bag for up to a month." },
+      { "icon": "Droplets", "label": "Humidity", "value": "Keep away from ethylene-producing fruits." },
+      { "icon": "Clock", "label": "Shelf Life", "value": "1 week at room temp; 4 weeks in fridge." }
+    ],
+    "season": "Year-round (Peak: Winter)",
+    "peakMonths": [0, 1, 10, 11],
+    "bestFor": "Seasoning, dressings, and lemonade.",
+    "nutrition": {
+      "calories": "29 kcal/100g",
+      "vitamins": ["Vitamin C", "Citric Acid"],
+      "benefits": "High in Vitamin C and helps prevent kidney stones."
+    },
+    "aiInsights": "Lemons with thinner skins are generally juicier. AI analysis focuses on the surface texture (pitting) to estimate juice yield and acidity levels."
+  },
+  {
+    "id": "blueberry",
+    "name": "Blueberry",
+    "category": "Berries",
+    "icon": "🫐",
+    "color": "from-blue-500/20 to-blue-900/20",
+    "borderColor": "border-blue-500/20",
+    "accentColor": "text-blue-500",
+    "ripeness": [
+      { "label": "Color", "value": "Deep blue to purple-black; no red or green." },
+      { "label": "Bloom", "value": "A silvery-white waxy coating (bloom) is a sign of freshness." },
+      { "label": "Texture", "value": "Firm and plump; not shriveled." }
+    ],
+    "storage": [
+      { "icon": "Thermometer", "label": "Temperature", "value": "Store in the fridge immediately." },
+      { "icon": "Droplets", "label": "Humidity", "value": "Keep in original container; do not wash until eating." },
+      { "icon": "Clock", "label": "Shelf Life", "value": "5-10 days in the fridge." }
+    ],
+    "season": "Summer (Peak: June to August)",
+    "peakMonths": [5, 6, 7],
+    "bestFor": "Snacking, pancakes, and smoothies.",
+    "nutrition": {
+      "calories": "57 kcal/100g",
+      "vitamins": ["Vitamin K", "Vitamin C", "Manganese"],
+      "benefits": "One of the highest antioxidant levels among all fruits."
+    },
+    "aiInsights": "The 'bloom' on blueberries is a natural protective layer. Its presence indicates minimal handling and high freshness. AI tracks the bloom density to estimate post-harvest age."
+  }
+]

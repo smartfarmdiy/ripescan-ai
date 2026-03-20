@@ -1,0 +1,87 @@
+{
+  "entities": {
+    "User": {
+      "title": "User",
+      "description": "User profile and approval status",
+      "type": "object",
+      "properties": {
+        "email": { "type": "string" },
+        "displayName": { "type": "string" },
+        "bio": { "type": "string" },
+        "location": { "type": "string" },
+        "phone": { "type": "string" },
+        "occupation": { "type": "string" },
+        "avatarUrl": { "type": "string" },
+        "website": { "type": "string" },
+        "twitter": { "type": "string" },
+        "role": { "type": "string", "enum": ["admin", "user"] },
+        "status": { "type": "string", "enum": ["pending", "approved", "rejected"] },
+        "createdAt": { "type": "string", "format": "date-time" },
+        "preferences": {
+          "type": "object",
+          "properties": {
+            "showMasks": { "type": "boolean" },
+            "notifications": { "type": "boolean" },
+            "highPrecision": { "type": "boolean" },
+            "autoSave": { "type": "boolean" }
+          }
+        }
+      },
+      "required": ["email", "role", "status"]
+    },
+    "History": {
+      "title": "History",
+      "description": "Scan history items",
+      "type": "object",
+      "properties": {
+        "userId": { "type": "string" },
+        "timestamp": { "type": "string", "format": "date-time" },
+        "image": { "type": "string" },
+        "results": { "type": "string", "description": "JSON string of FruitDetection array" },
+        "location": { "type": "object" }
+      },
+      "required": ["userId", "timestamp", "image", "results"]
+    },
+    "CustomTip": {
+      "title": "CustomTip",
+      "description": "User-added custom ripeness and storage tips for fruits",
+      "type": "object",
+      "properties": {
+        "userId": { "type": "string" },
+        "fruitName": { "type": "string" },
+        "ripeness": {
+          "type": "object",
+          "properties": {
+            "color": { "type": "string" },
+            "texture": { "type": "string" },
+            "aroma": { "type": "string" }
+          }
+        },
+        "storage": {
+          "type": "object",
+          "properties": {
+            "temperature": { "type": "string" },
+            "humidity": { "type": "string" },
+            "shelfLife": { "type": "string" }
+          }
+        },
+        "createdAt": { "type": "string", "format": "date-time" }
+      },
+      "required": ["userId", "fruitName", "createdAt"]
+    }
+  },
+  "firestore": {
+    "/users/{userId}": {
+      "schema": "User",
+      "description": "User profiles"
+    },
+    "/history/{historyId}": {
+      "schema": "History",
+      "description": "Scan history"
+    },
+    "/custom_tips/{tipId}": {
+      "schema": "CustomTip",
+      "description": "Custom fruit tips added by users"
+    }
+  }
+}
