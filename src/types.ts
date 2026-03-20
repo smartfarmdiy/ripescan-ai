@@ -43,11 +43,20 @@ export interface DetailedConfidencePoint {
   id: string;
 }
 
+export interface RipenessScatterPoint {
+  timestamp: number;
+  score: number;
+  fruit: string;
+  status: string;
+  confidence: number;
+}
+
 export interface ProcessedData {
   historicalTrends: ChartPoint[];
   qualityScores: { date: string; score: number }[];
   confidenceTrends: { date: string; confidence: number }[];
   detailedConfidenceData: DetailedConfidencePoint[];
+  ripenessTrendScatter: RipenessScatterPoint[];
   distribution: DistributionItem[];
   varietyData: VarietyItem[];
   mostConsistentFruit: string;

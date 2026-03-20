@@ -18,7 +18,10 @@ import {
   Legend,
   Brush,
   ReferenceLine,
-  TooltipProps
+  TooltipProps,
+  ScatterChart,
+  Scatter,
+  ZAxis
 } from 'recharts';
 import { TrendingUp, PieChart as PieChartIcon, BarChart3, Calendar, Download, Settings2, RotateCcw, X, Info, ArrowRight, Zap, Apple, TrendingDown, Minus, Activity, Columns, Check, Eye, EyeOff, Palette, Layers, ListFilter, ThumbsUp, ThumbsDown } from 'lucide-react';
 import { useLanguage } from '../contexts/LanguageContext';
@@ -399,7 +402,25 @@ export default function Trends() {
       trendSummary,
       detailedConfidenceData,
       avgScore: Math.round(historicalTrends.reduce((acc, curr) => acc + curr.score, 0) / historicalTrends.length) || 0,
-      avgConfidence: Math.round(historicalTrends.reduce((acc, curr) => acc + curr.confidence, 0) / historicalTrends.length) || 0
+      avgConfidence: Math.round(historicalTrends.reduce((acc, curr) => acc + curr.confidence, 0) / historicalTrends.length) || 0,
+      ripenessTrendScatter: history
+        .filter(item => {
+          const itemDate = new Date(item.timestamp);
+          const sevenDaysAgo = new Date();
+          sevenDaysAgo.setDate(sevenDaysAgo.getDate() - 7);
+          return itemDate >= sevenDaysAgo;
+        })
+        .flatMap(item => item.results
+          .filter(res => fruitFilter === 'all' || res.fruit === fruitFilter)
+          .map(res => ({
+            timestamp: new Date(item.timestamp).getTime(),
+            score: STATUS_SCORES[res.status] ?? 50,
+            fruit: res.fruit,
+            status: res.status,
+            confidence: Math.round(res.confidence * 100)
+          }))
+        )
+        .sort((a, b) => a.timestamp - b.timestamp)
     };
   }, [history, colors, language, fruitFilter, startDate, endDate]);
 
@@ -1724,6 +1745,99 @@ export default function Trends() {
                         travellerWidth={10}
                       />
                     </AreaChart>
+                  </ResponsiveContainer>
+                </div>
+              </motion.div>
+
+              {/* 7-Day Ripeness Trend - Scatter Chart */}
+              <motion.div 
+                initial={{ opacity: 0, y: 20 }}
+                animate={{ opacity: 1, y: 0 }}
+                transition={{ delay: 0.2 }}
+                className="lg:col-span-12 bg-zinc-100 dark:bg-zinc-900/50 border border-zinc-200 dark:border-white/5 rounded-[2.5rem] p-8 backdrop-blur-xl transition-colors duration-300"
+              >
+                <div className="flex items-center justify-between mb-8">
+                  <div className="flex items-center gap-3">
+                    <div className="w-10 h-10 bg-emerald-500/10 rounded-2xl flex items-center justify-center">
+                      <TrendingUp className="w-6 h-6 text-emerald-500" />
+                    </div>
+                    <div>
+                      <h2 className="text-xl font-bold text-zinc-900 dark:text-white">
+                        {language === 'en' ? '7-Day Ripeness Trend' : 'แนวโน้มความสุกใน 7 วัน'}
+                      </h2>
+                      <p className="text-xs text-zinc-500 font-medium uppercase tracking-widest">
+                        {language === 'en' ? 'Individual Scan Results' : 'ผลการสแกนรายชิ้น'}
+                      </p>
+                    </div>
+                  </div>
+                </div>
+
+                <div className="h-[400px] w-full">
+                  <ResponsiveContainer width="100%" height="100%">
+                    <ScatterChart margin={{ top: 20, right: 30, bottom: 20, left: 20 }}>
+                      <CartesianGrid strokeDasharray="3 3" stroke="rgba(255,255,255,0.05)" />
+                      <XAxis 
+                        type="number" 
+                        dataKey="timestamp" 
+                        name="Time" 
+                        domain={['auto', 'auto']}
+                        stroke="#52525b"
+                        fontSize={10}
+                        tickFormatter={(unixTime) => new Date(unixTime).toLocaleDateString('en-US', { month: 'short', day: 'numeric' })}
+                      />
+                      <YAxis 
+                        type="number" 
+                        dataKey="score" 
+                        name="Ripeness Score" 
+                        domain={[0, 100]}
+                        stroke="#52525b"
+                        fontSize={10}
+                        unit="%"
+                      />
+                      <ZAxis type="number" dataKey="confidence" range={[50, 400]} name="Confidence" />
+                      <Tooltip 
+                        content={({ active, payload }: any) => {
+                          if (active && payload && payload.length) {
+                            const data = payload[0].payload;
+                            return (
+                              <div className="bg-white/95 dark:bg-zinc-900/95 border border-zinc-200 dark:border-white/10 p-3 rounded-xl shadow-2xl backdrop-blur-md min-w-[160px]">
+                                <p className="text-[10px] font-black uppercase tracking-widest text-zinc-500 mb-2">
+                                  {new Date(data.timestamp).toLocaleString()}
+                                </p>
+                                <div className="space-y-1">
+                                  <div className="flex items-center justify-between gap-4">
+                                    <span className="text-xs font-bold text-zinc-400">{language === 'en' ? 'Fruit' : 'ผลไม้'}</span>
+                                    <span className="text-xs font-black text-zinc-900 dark:text-white capitalize">{data.fruit}</span>
+                                  </div>
+                                  <div className="flex items-center justify-between gap-4">
+                                    <span className="text-xs font-bold text-zinc-400">{language === 'en' ? 'Status' : 'สถานะ'}</span>
+                                    <span className="text-xs font-black text-emerald-500">{data.status}</span>
+                                  </div>
+                                  <div className="flex items-center justify-between gap-4">
+                                    <span className="text-xs font-bold text-zinc-400">{language === 'en' ? 'Score' : 'คะแนน'}</span>
+                                    <span className="text-xs font-black text-zinc-900 dark:text-white">{data.score}%</span>
+                                  </div>
+                                  <div className="flex items-center justify-between gap-4">
+                                    <span className="text-xs font-bold text-zinc-400">{language === 'en' ? 'Confidence' : 'ความมั่นใจ'}</span>
+                                    <span className="text-xs font-black text-blue-500">{data.confidence}%</span>
+                                  </div>
+                                </div>
+                              </div>
+                            );
+                          }
+                          return null;
+                        }}
+                      />
+                      <Legend />
+                      <Scatter 
+                        name={language === 'en' ? 'Ripeness' : 'ความสุก'} 
+                        data={processedData.ripenessTrendScatter} 
+                        fill={colors.ripe}
+                        fillOpacity={0.6}
+                        stroke={colors.ripe}
+                        strokeWidth={1}
+                      />
+                    </ScatterChart>
                   </ResponsiveContainer>
                 </div>
               </motion.div>
